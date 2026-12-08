@@ -1,17 +1,23 @@
-# rent_easy
+# RentEasy
 
-A new Flutter project.
+Мобильное приложение аренды и продажи недвижимости (Flutter) — лабораторные
+работы по дисциплине «Программирование мобильных приложений» (PAM).
 
-## Getting Started
+- `lib/` — Flutter-приложение.
+- `server/` — собственный backend (L5). **Выбранный язык backend-а: Java**
+  (Spring Boot 3 + SQLite + BCrypt + JWT, порт из kit-а преподавателя).
+  Запуск: `cd server; .\run.ps1` (или `.\gradlew.bat bootRun` при наличии `java` в `PATH`) → `http://localhost:8080`.
+  Подробности, контракт и инструкции — в [server/README.md](server/README.md).
 
-This project is a starting point for a Flutter application.
+Запуск приложения на физическом телефоне по USB (проброс порта к серверу на ноутбуке):
 
-A few resources to get you started if this is your first Flutter project:
+```powershell
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:8080 tcp:8080
+flutter run                                   # apiBase = http://localhost:8080
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Для Android-эмулятора без `adb reverse`:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```powershell
+flutter run --dart-define=API_BASE=http://10.0.2.2:8080
+```
